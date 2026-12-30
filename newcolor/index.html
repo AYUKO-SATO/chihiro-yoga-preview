@@ -625,7 +625,10 @@ function toast(msg) {
 /* 開閉パネル */
 function panel(after, html, cls) {
   const wrap = h('div', 'acc ' + (cls || ''), '<div class="acc-in"><div class="acc-body">' + html + '</div></div>');
-  after.after(wrap); grow(wrap); return wrap;
+  after.after(wrap);
+  /* 閉じているときは、親の間隔ぶんを打ち消して上下の余白をそろえる */
+  wrap.style.setProperty('--gap', parseFloat(after.parentElement.style.gap) || 0 ? after.parentElement.style.gap : '0px');
+  grow(wrap); return wrap;
 }
 function bindToggle(btn, wrap, onChange) {
   btn.classList.add('clickable'); btn.tabIndex = 0; btn.setAttribute('role', 'button'); btn.setAttribute('aria-expanded', 'false');
